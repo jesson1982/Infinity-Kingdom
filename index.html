@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinity Kingdom US - Ultimate Strategy Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ffd700;
+            --secondary-color: #1a1a2e;
+            --accent-color: #e94560;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --bg-dark: #0f0f1a;
+            --bg-card: #16213e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: rgba(26, 26, 46, 0.95);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231a1a2e" width="1200" height="600"/><circle cx="600" cy="300" r="200" fill="%23ffd700" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card li:last-child {
+            border-bottom: none;
+        }
+
+        .card li::before {
+            content: '⚡ ';
+            color: var(--primary-color);
+        }
+
+        /* Card Link Styles */
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card-link:hover .card {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tip-number {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Immortals Table */
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 3rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .rarity-legendary { color: #ff6b6b; }
+        .rarity-epic { color: #a855f7; }
+        .rarity-rare { color: #3b82f6; }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 26, 46, 0.95);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-top: 2px solid var(--primary-color);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-link {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(26, 26, 46, 0.98);
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .cta-button {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            main {
+                padding: 1rem;
+            }
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card, .tip-item {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">🏰 IK Guide</a>
+            <button class="nav-toggle" onclick="toggleNav()">☰</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#immortals">Immortals</a></li>
+                    <li><a href="#strategy">Strategy</a></li>
+                    <li><a href="#tips">Pro Tips</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Infinity Kingdom US Strategy Guide</h1>
+        <p>Master the art of war in Norheim! Your ultimate resource for Immortals, strategies, and dominating the battlefield.</p>
+        <a href="#strategy" class="cta-button">Start Learning ⚔️</a>
+    </section>
+
+    <main>
+        <h2 class="section-title">Game Guides</h2>
+        
+        <div class="cards-grid">
+            <a href="combat-strategy.html" class="card-link">
+                <div class="card">
+                    <div class="card-icon">⚔️</div>
+                    <h3>Combat Strategy</h3>
+                    <ul>
+                        <li>Troop formation tactics</li>
+                        <li>Element advantage system</li>
+                        <li>Skill rotation guides</li>
+                        <li>PvP arena strategies</li>
+                        <li>Alliance war tactics</li>
+                    </ul>
+                </div>
+            </a>
+
+            <a href="immortals-guide.html" class="card-link">
+                <div class="card">
+                    <div class="card-icon">👑</div>
+                    <h3>Immortals Guide</h3>
+                    <ul>
+                        <li>Legendary tier list</li>
+                        <li>Skill upgrade priority</li>
+                        <li>Best team compositions</li>
+                        <li>Resonance combinations</li>
+                        <li>Acquisition methods</li>
+                    </ul>
+                </div>
+            </a>
+
+            <a href="city-building.html" class="card-link">
+                <div class="card">
+                    <div class="card-icon">🏗️</div>
+                    <h3>City Building</h3>
+                    <ul>
+                        <li>Resource optimization</li>
+                        <li>Building upgrade order</li>
+                        <li>Research priorities</li>
+                        <li>Defense strategies</li>
+                        <li>Economy management</li>
+                    </ul>
+                </div>
+            </a>
+
+            <a href="resource-management.html" class="card-link">
+                <div class="card">
+                    <div class="card-icon">💎</div>
+                    <h3>Resource Management</h3>
+                    <ul>
+                        <li>Gem spending guide</li>
+                        <li>Gold farming methods</li>
+                        <li>Speed-up usage tips</li>
+                        <li>Event participation</li>
+                        <li>Daily checklist</li>
+                    </ul>
+                </div>
+            </a>
+        </div>
+
+        <h2 class="section-title" id="immortals">Top Immortals Tier List</h2>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Immortal</th>
+                        <th>Rarity</th>
+                        <th>Role</th>
+                        <th>Rating</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Isis</td>
+                        <td class="rarity-legendary">Legendary</td>
+                        <td>Healer/Support</td>
+                        <td>SSS</td>
+                        <td>All Content</td>
+                    </tr>
+                    <tr>
+                        <td>Apollo</td>
+                        <td class="rarity-legendary">Legendary</td>
+                        <td>DPS</td>
+                        <td>SSS</td>
+                        <td>PvP/PvE</td>
+                    </tr>
+                    <tr>
+                        <td>Medusa</td>
+                        <td class="rarity-legendary">Legendary</td>
+                        <td>Control/DPS</td>
+                        <td>SS</td>
+                        <td>PvP</td>
+                    </tr>
+                    <tr>
+                        <td>Lancelot</td>
+                        <td class="rarity-legendary">Legendary</td>
+                        <td>Tank</td>
+                        <td>SS</td>
+                        <td>Frontline</td>
+                    </tr>
+                    <tr>
+                        <td>Arthur</td>
+                        <td class="rarity-legendary">Legendary</td>
+                        <td>DPS/Support</td>
+                        <td>S+</td>
+                        <td>Balanced</td>
+                    </tr>
+                    <tr>
+                        <td>Asteria</td>
+                        <td class="rarity-epic">Epic</td>
+                        <td>Support</td>
+                        <td>S</td>
+                        <td>Early Game</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-title" id="strategy">Essential Strategies</h2>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3>Early Game (Days 1-7)</h3>
+                <ul>
+                    <li>Focus on main quest completion</li>
+                    <li>Join an active alliance immediately</li>
+                    <li>Save gems for limited events</li>
+                    <li>Prioritize resource buildings</li>
+                    <li>Unlock all Immortals quickly</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔥</div>
+                <h3>Mid Game (Days 8-30)</h3>
+                <ul>
+                    <li>Build your core team composition</li>
+                    <li>Participate in all alliance activities</li>
+                    <li>Optimize equipment sets</li>
+                    <li>Focus on research upgrades</li>
+                    <li>Prepare for kingdom vs kingdom</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👁️</div>
+                <h3>Late Game (Day 30+)</h3>
+                <ul>
+                    <li>Max out legendary Immortals</li>
+                    <li>Lead alliance wars strategically</li>
+                    <li>Compete in top leaderboards</li>
+                    <li>Optimize every stat possible</li>
+                    <li>Mentor new players</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="tips">Pro Tips & Tricks</h2>
+        
+        <div class="tips-section">
+            <div class="tip-item">
+                <div class="tip-number">1</div>
+                <div>
+                    <h4>Element Advantage is Key</h4>
+                    <p>Fire > Nature > Water > Fire. Always check enemy formations before battles and adjust your team accordingly for maximum damage output.</p>
+                </div>
+            </div>
+
+            <div class="tip-item">
+                <div class="tip-number">2</div>
+                <div>
+                    <h4>Never Waste Gems on Regular Summons</h4>
+                    <p>Save your gems for limited-time events and special summon banners that offer better rates for legendary Immortals.</p>
+                </div>
+            </div>
+
+            <div class="tip-item">
+                <div class="tip-number">3</div>
+                <div>
+                    <h4>Alliance Technology Matters</h4>
+                    <p>Contribute daily to alliance technology. The buffs significantly boost your power and are essential for competitive play.</p>
+                </div>
+            </div>
+
+            <div class="tip-item">
+                <div class="tip-number">4</div>
+                <div>
+                    <h4>Shield Timing Strategy</h4>
+                    <p>Use peace shields strategically during offline hours and major events. Don't waste them when you're actively playing.</p>
+                </div>
+            </div>
+
+            <div class="tip-item">
+                <div class="tip-number">5</div>
+                <div>
+                    <h4>Complete Daily Quests Religiously</h4>
+                    <p>Daily quests provide essential resources and activity points. Missing days will put you behind in progression significantly.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="resources">Quick Resources</h2>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">📅</div>
+                <h3>Event Calendar</h3>
+                <p>Stay updated with upcoming events, limited banners, and special activities. Plan your resource spending accordingly!</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🧮</div>
+                <h3>Damage Calculator</h3>
+                <p>Calculate optimal damage outputs, compare team compositions, and theory-craft your perfect army setup.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Power Guide</h3>
+                <p>Understand how power is calculated and which upgrades give you the best bang for your buck.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#" class="social-link">📘</a>
+                <a href="#" class="social-link">🐦</a>
+                <a href="#" class="social-link">📺</a>
+                <a href="#" class="social-link">💬</a>
+            </div>
+            <p>&copy; 2024 Infinity Kingdom US Guide. Fan-made website. Not affiliated with Yostar or game developers.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.7;">For educational and community purposes only.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        function toggleNav() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-menu').classList.remove('active');
+            });
+        });
+
+        // Smooth scroll for older browsers
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation to cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .tip-item').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
+            observer.observe(card);
+        });
+
+        // Active navigation highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section, main > h2');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.color = '#ffd700';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

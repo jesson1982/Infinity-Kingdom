@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combat Strategy - Troop Formation Tactics | Infinity Kingdom Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #d4af37;
+            --dark-blue: #1a2332;
+            --darker-blue: #0f1623;
+            --light-text: #f5f5f5;
+            --accent-red: #c41e3a;
+            --accent-green: #2ecc71;
+            --card-bg: rgba(26, 35, 50, 0.8);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--darker-blue) 0%, var(--dark-blue) 100%);
+            color: var(--light-text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(15, 22, 35, 0.95);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary-gold);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-gold);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-gold);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-gold);
+            transition: 0.3s;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            padding: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Strategy Sections */
+        .strategy-section {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .strategy-section h2 {
+            color: var(--primary-gold);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary-gold);
+            padding-bottom: 0.5rem;
+        }
+
+        .strategy-section h3 {
+            color: var(--primary-gold);
+            font-size: 1.4rem;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .strategy-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .strategy-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .strategy-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-gold);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .strategy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .strategy-card h4 {
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .strategy-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .strategy-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .strategy-card li:before {
+            content: "⚔️";
+            position: absolute;
+            left: 0;
+            font-size: 0.8rem;
+        }
+
+        /* Formation Diagrams */
+        .formation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .formation-card {
+            background: linear-gradient(145deg, rgba(26, 35, 50, 0.9), rgba(15, 22, 35, 0.9));
+            border: 2px solid var(--primary-gold);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .formation-card h4 {
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .formation-visual {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .troop-type {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 5px;
+            margin: 0.2rem;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .infantry { background: var(--accent-red); color: white; }
+        .archer { background: var(--accent-green); color: white; }
+        .cavalry { background: #3498db; color: white; }
+
+        /* Tips Box */
+        .tips-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+            border: 2px solid var(--primary-gold);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tips-box h3 {
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tips-box ul {
+            list-style: none;
+        }
+
+        .tips-box li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .tips-box li:last-child {
+            border-bottom: none;
+        }
+
+        .tips-box li:before {
+            content: "💡 ";
+            margin-right: 0.5rem;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-block;
+            background: var(--primary-gold);
+            color: var(--darker-blue);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 22, 35, 0.95);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 2px solid var(--primary-gold);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 22, 35, 0.98);
+                flex-direction: column;
+                padding: 1rem 0;
+                gap: 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                padding: 1rem 2rem;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .strategy-section {
+                padding: 1.5rem;
+            }
+
+            .formation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">∞ IK Guide</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#formations">Formations</a></li>
+                <li><a href="#tactics">Tactics</a></li>
+                <li><a href="#tips">Pro Tips</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <header class="page-header">
+            <h1>⚔️ Troop Formation Tactics</h1>
+            <p>Master the art of battlefield positioning and unit composition to dominate in Infinity Kingdom</p>
+        </header>
+
+        <!-- Basic Formation Principles -->
+        <section class="strategy-section" id="formations">
+            <h2>📋 Basic Formation Principles</h2>
+            <div class="strategy-content">
+                <div class="strategy-card">
+                    <h4>Troop Type Advantages</h4>
+                    <ul>
+                        <li>Infantry excels at defending against Cavalry charges</li>
+                        <li>Archers deal massive damage from protected positions</li>
+                        <li>Cavalry dominates open fields and flanking maneuvers</li>
+                        <li>Each unit type has unique strengths and weaknesses</li>
+                        <li>Balance your army composition for maximum effectiveness</li>
+                    </ul>
+                </div>
+                <div class="strategy-card">
+                    <h4>Positioning Fundamentals</h4>
+                    <ul>
+                        <li>Place Infantry in front to absorb enemy attacks</li>
+                        <li>Position Archers behind Infantry for protection</li>
+                        <li>Use Cavalry on flanks for surprise attacks</li>
+                        <li>Maintain formation cohesion during battles</li>
+                        <li>Adjust positioning based on terrain advantages</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Formations -->
+        <section class="strategy-section">
+            <h2>🎯 Popular Battle Formations</h2>
+            <div class="formation-grid">
+                <div class="formation-card">
+                    <h4>Standard Defense</h4>
+                    <div class="formation-visual">
+<span class="troop-type archer">Archer</span> <span class="troop-type archer">Archer</span> <span class="troop-type archer">Archer</span>
+<span class="troop-type infantry">Infantry</span> <span class="troop-type infantry">Infantry</span> <span class="troop-type infantry">Infantry</span>
+                    </div>
+                    <p>Ideal for defending cities and holding chokepoints. Infantry absorbs damage while Archers deal sustained damage from safety.</p>
+                </div>
+
+                <div class="formation-card">
+                    <h4>Cavalry Rush</h4>
+                    <div class="formation-visual">
+<span class="troop-type cavalry">Cavalry</span> <span class="troop-type cavalry">Cavalry</span> <span class="troop-type cavalry">Cavalry</span>
+<span class="troop-type infantry">Infantry</span> <span class="troop-type archer">Archer</span> <span class="troop-type infantry">Infantry</span>
+                    </div>
+                    <p>Aggressive formation for quick strikes. Cavalry breaks enemy lines while supporting units provide coverage.</p>
+                </div>
+
+                <div class="formation-card">
+                    <h4>Balanced Army</h4>
+                    <div class="formation-visual">
+<span class="troop-type archer">Archer</span> <span class="troop-type cavalry">Cavalry</span> <span class="troop-type archer">Archer</span>
+<span class="troop-type infantry">Infantry</span> <span class="troop-type infantry">Infantry</span> <span class="troop-type infantry">Infantry</span>
+                    </div>
+                    <p>Versatile formation suitable for most situations. Good balance of offense, defense, and mobility.</p>
+                </div>
+
+                <div class="formation-card">
+                    <h4>Archer Fortress</h4>
+                    <div class="formation-visual">
+<span class="troop-type archer">Archer</span> <span class="troop-type archer">Archer</span> <span class="troop-type archer">Archer</span>
+<span class="troop-type archer">Archer</span> <span class="troop-type infantry">Infantry</span> <span class="troop-type archer">Archer</span>
+                    </div>
+                    <p>Maximum ranged damage output. Requires strong Infantry protection but devastating against unprepared enemies.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advanced Tactics -->
+        <section class="strategy-section" id="tactics">
+            <h2>🧠 Advanced Combat Tactics</h2>
+            <div class="strategy-content">
+                <div class="strategy-card">
+                    <h4>Flanking Maneuvers</h4>
+                    <ul>
+                        <li>Use Cavalry to attack enemy sides and rear</li>
+                        <li>Force enemies to split their attention</li>
+                        <li>Target vulnerable Archers and siege units</li>
+                        <li>Disrupt enemy formation cohesion</li>
+                        <li>Execute quick hit-and-run attacks</li>
+                    </ul>
+                </div>
+                <div class="strategy-card">
+                    <h4>Counter-Formation Strategy</h4>
+                    <ul>
+                        <li>Identify enemy formation type before engagement</li>
+                        <li>Deploy counter-units to exploit weaknesses</li>
+                        <li>Adjust your formation mid-battle if needed</li>
+                        <li>Use terrain to neutralize enemy advantages</li>
+                        <li>Predict enemy movements and prepare counters</li>
+                    </ul>
+                </div>
+                <div class="strategy-card">
+                    <h4>Resource Raid Formations</h4>
+                    <ul>
+                        <li>Prioritize speed and mobility for raids</li>
+                        <li>Bring enough force to overcome defenders</li>
+                        <li>Include spare capacity for looted resources</li>
+                        <li>Plan escape routes before engaging</li>
+                        <li>Coordinate with alliance members for larger raids</li>
+                    </ul>
+                </div>
+                <div class="strategy-card">
+                    <h4>Alliance War Tactics</h4>
+                    <ul>
+                        <li>Coordinate formations with alliance members</li>
+                        <li>Assign specific roles to different players</li>
+                        <li>Use combined arms for maximum impact</li>
+                        <li>Establish communication channels during battles</li>
+                        <li>Practice formation switching for adaptability</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Immortal Synergy -->
+        <section class="strategy-section">
+            <h2>👑 Immortal & Formation Synergy</h2>
+            <div class="strategy-content">
+                <div class="strategy-card">
+                    <h4>Damage Dealers</h4>
+                    <ul>
+                        <li>Pair AoE immortals with dense formations</li>
+                        <li>Position single-target specialists for picks</li>
+                        <li>Time immortal skills with formation engagements</li>
+                        <li>Use buffs to enhance formation effectiveness</li>
+                    </ul>
+                </div>
+                <div class="strategy-card">
+                    <h4>Tank Immortals</h4>
+                    <ul>
+                        <li>Place tank immortals with front-line Infantry</li>
+                        <li>Use shield abilities to protect key units</li>
+                        <li>Create immortal-focused defensive cores</li>
+                        <li>Combine multiple tanks for layered defense</li>
+                    </ul>
+                </div>
+                <div class="strategy-card">
+                    <h4>Support Immortals</h4>
+                    <ul>
+                        <li>Position healers behind protective units</li>
+                        <li>Maximize buff coverage across formations</li>
+                        <li>Use debuffs to weaken enemy formations</li>
+                        <li>Coordinate support timing with attacks</li>
+                    </ul>
+                </div>
+                <div class="strategy-card">
+                    <h4>Special Abilities</h4>
+                    <ul>
+                        <li>Leverage formation-wide bonus abilities</li>
+                        <li>Chain immortal combos for devastating effects</li>
+                        <li>Adapt immortal choices to formation needs</li>
+                        <li>Experiment with different immortal pairings</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pro Tips -->
+        <section class="tips-box" id="tips">
+            <h3>💎 Professional Commander Tips</h3>
+            <ul>
+                <li>Always scout enemy formations before major battles to adjust your strategy accordingly</li>
+                <li>Practice formation switching in lower-stakes battles to build muscle memory</li>
+                <li>Keep a diverse roster of troops ready for different tactical situations</li>
+                <li>Study replay footage to identify formation weaknesses and improvement areas</li>
+                <li>Coordinate with your alliance to create complementary formation strategies</li>
+                <li>Consider terrain effects when choosing formations for field battles</li>
+                <li>Maintain troop morale through victories to keep formation effectiveness high</li>
+                <li>Regularly update your formations based on game meta changes and new immortals</li>
+                <li>Use training grounds to test new formation concepts without risk</li>
+                <li>Document successful formations for quick deployment in future battles</li>
+            </ul>
+        </section>
+
+        <div style="text-align: center;">
+            <a href="index.html" class="back-button">← Back to Home</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Infinity Kingdom Guide. Fan-made resource for the global community.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.7; font-size: 0.9rem;">Not affiliated with Yoozoo Games</p>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu after clicking
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.strategy-card, .formation-card, .tips-box').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

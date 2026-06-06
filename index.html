@@ -198,6 +198,18 @@
             color: var(--primary-color);
         }
 
+        /* Card Link Styles */
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card-link:hover .card {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.3);
+        }
+
         /* Tips Section */
         .tips-section {
             background: rgba(255, 215, 0, 0.05);
@@ -411,53 +423,61 @@
         <h2 class="section-title">Game Guides</h2>
         
         <div class="cards-grid">
-            <div class="card">
-                <div class="card-icon">⚔️</div>
-                <h3>Combat Strategy</h3>
-                <ul>
-                    <li>Troop formation tactics</li>
-                    <li>Element advantage system</li>
-                    <li>Skill rotation guides</li>
-                    <li>PvP arena strategies</li>
-                    <li>Alliance war tactics</li>
-                </ul>
-            </div>
+            <a href="combat-strategy.html" class="card-link">
+                <div class="card">
+                    <div class="card-icon">⚔️</div>
+                    <h3>Combat Strategy</h3>
+                    <ul>
+                        <li>Troop formation tactics</li>
+                        <li>Element advantage system</li>
+                        <li>Skill rotation guides</li>
+                        <li>PvP arena strategies</li>
+                        <li>Alliance war tactics</li>
+                    </ul>
+                </div>
+            </a>
 
-            <div class="card">
-                <div class="card-icon">👑</div>
-                <h3>Immortals Guide</h3>
-                <ul>
-                    <li>Legendary tier list</li>
-                    <li>Skill upgrade priority</li>
-                    <li>Best team compositions</li>
-                    <li>Resonance combinations</li>
-                    <li>Acquisition methods</li>
-                </ul>
-            </div>
+            <a href="immortals-guide.html" class="card-link">
+                <div class="card">
+                    <div class="card-icon">👑</div>
+                    <h3>Immortals Guide</h3>
+                    <ul>
+                        <li>Legendary tier list</li>
+                        <li>Skill upgrade priority</li>
+                        <li>Best team compositions</li>
+                        <li>Resonance combinations</li>
+                        <li>Acquisition methods</li>
+                    </ul>
+                </div>
+            </a>
 
-            <div class="card">
-                <div class="card-icon">🏗️</div>
-                <h3>City Building</h3>
-                <ul>
-                    <li>Resource optimization</li>
-                    <li>Building upgrade order</li>
-                    <li>Research priorities</li>
-                    <li>Defense strategies</li>
-                    <li>Economy management</li>
-                </ul>
-            </div>
+            <a href="city-building.html" class="card-link">
+                <div class="card">
+                    <div class="card-icon">🏗️</div>
+                    <h3>City Building</h3>
+                    <ul>
+                        <li>Resource optimization</li>
+                        <li>Building upgrade order</li>
+                        <li>Research priorities</li>
+                        <li>Defense strategies</li>
+                        <li>Economy management</li>
+                    </ul>
+                </div>
+            </a>
 
-            <div class="card">
-                <div class="card-icon">💎</div>
-                <h3>Resource Management</h3>
-                <ul>
-                    <li>Gem spending guide</li>
-                    <li>Gold farming methods</li>
-                    <li>Speed-up usage tips</li>
-                    <li>Event participation</li>
-                    <li>Daily checklist</li>
-                </ul>
-            </div>
+            <a href="resource-management.html" class="card-link">
+                <div class="card">
+                    <div class="card-icon">💎</div>
+                    <h3>Resource Management</h3>
+                    <ul>
+                        <li>Gem spending guide</li>
+                        <li>Gold farming methods</li>
+                        <li>Speed-up usage tips</li>
+                        <li>Event participation</li>
+                        <li>Daily checklist</li>
+                    </ul>
+                </div>
+            </a>
         </div>
 
         <h2 class="section-title" id="immortals">Top Immortals Tier List</h2>

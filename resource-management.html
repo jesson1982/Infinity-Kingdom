@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Management - Infinity Kingdom US Strategy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ffd700;
+            --secondary-color: #1a1a2e;
+            --accent-color: #e94560;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --bg-dark: #0f0f1a;
+            --bg-card: #16213e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: rgba(26, 26, 46, 0.95);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .page-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231a1a2e" width="1200" height="600"/><circle cx="600" cy="300" r="200" fill="%23ffd700" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin: 2rem 0 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card li {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+        }
+
+        .card li:last-child {
+            border-bottom: none;
+        }
+
+        .card li::before {
+            content: '⚡ ';
+            color: var(--primary-color);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Tips Box */
+        .tip-box {
+            background: rgba(233, 69, 96, 0.1);
+            border: 1px solid var(--accent-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .tip-box h4 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Info Section */
+        .info-section {
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .info-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Checklist */
+        .checklist {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .checklist h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        /* Gem Guide Table */
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .value-high { color: #4ade80; font-weight: bold; }
+        .value-medium { color: #ffd700; font-weight: bold; }
+        .value-low { color: #f87171; font-weight: bold; }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 26, 46, 0.95);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-top: 2px solid var(--primary-color);
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-link {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(26, 26, 46, 0.98);
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .page-hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 0.6rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">🏰 IK Guide</a>
+            <button class="nav-toggle" onclick="toggleNav()">☰</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="combat-strategy.html">Combat</a></li>
+                    <li><a href="immortals-guide.html">Immortals</a></li>
+                    <li><a href="city-building.html">City</a></li>
+                    <li><a href="resource-management.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <h1>💎 Resource Management</h1>
+        <p>Master your economy and dominate with efficient resource strategies</p>
+        <a href="index.html" class="back-button">← Back to Home</a>
+    </section>
+
+    <main>
+        <h2 class="section-title">Gem Spending Guide</h2>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Purchase</th>
+                        <th>Priority</th>
+                        <th>Value Rating</th>
+                        <th>When to Buy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>VIP Points</strong></td>
+                        <td>Daily Limit</td>
+                        <td class="value-high">★★★★★</td>
+                        <td>Every day (first 50 gems)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Limited Event Packs</strong></td>
+                        <td>Event Only</td>
+                        <td class="value-high">★★★★☆</td>
+                        <td>During special events</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Building Queue</strong></td>
+                        <td>As Needed</td>
+                        <td class="value-medium">★★★☆☆</td>
+                        <td>When queues are empty</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Speed-ups (Small)</strong></td>
+                        <td>Situation</td>
+                        <td class="value-medium">★★★☆☆</td>
+                        <td>Emergency situations only</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Regular Summoning</strong></td>
+                        <td>Avoid</td>
+                        <td class="value-low">★☆☆☆☆</td>
+                        <td>Wait for rate-up events</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Resource Bundles</strong></td>
+                        <td>Avoid</td>
+                        <td class="value-low">★☆☆☆☆</td>
+                        <td>Gather from map instead</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-title">Gold Farming Methods</h2>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">⚔️</div>
+                <h3>Dungeon Raids</h3>
+                <ul>
+                    <li>Complete all daily dungeon attempts</li>
+                    <li>Target high-level dungeons for better rewards</li>
+                    <li>Join alliance dungeon rallies</li>
+                    <li>Use dungeon keys efficiently</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🏪</div>
+                <h3>Merchant Events</h3>
+                <ul>
+                    <li>Complete all merchant quests daily</li>
+                    <li>Trade resources when rates are favorable</li>
+                    <li>Stock up during discount events</li>
+                    <li>Prioritize gold-generating trades</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📜</div>
+                <h3>Quest Completion</h3>
+                <ul>
+                    <li>Finish all daily quests consistently</li>
+                    <li>Complete weekly missions for bonuses</li>
+                    <li>Focus on achievement milestones</li>
+                    <li>Claim all quest rewards promptly</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🗺️</div>
+                <h3>Map Activities</h3>
+                <ul>
+                    <li>Defeat gold monsters on the map</li>
+                    <li>Complete treasure chest hunts</li>
+                    <li>Participate in world boss events</li>
+                    <li>Claim territory gold bonuses</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title">Speed-up Usage Tips</h2>
+        
+        <div class="info-section">
+            <h3>⏱️ Strategic Speed-up Management</h3>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🏗️</div>
+                    <h3>Building Speed-ups</h3>
+                    <ul>
+                        <li>Save for event requirements</li>
+                        <li>Use on long upgrades during events</li>
+                        <li>Coordinate with alliance help</li>
+                        <li>Never rush small upgrades normally</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📚</div>
+                    <h3>Research Speed-ups</h3>
+                    <ul>
+                        <li>Priority for military tech during war</li>
+                        <li>Save for event completion</li>
+                        <li>Use on expensive researches</li>
+                        <li>Time with research boost events</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">⚔️</div>
+                    <h3>Troop Training Speed-ups</h3>
+                    <ul>
+                        <li>Essential during active warfare</li>
+                        <li>Use after major battles</li>
+                        <li>Prepare for scheduled attacks</li>
+                        <li>Train troops before events end</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🛠️</div>
+                    <h3>Crafting Speed-ups</h3>
+                    <ul>
+                        <li>Use for equipment during power-ups</li>
+                        <li>Save for legendary crafting events</li>
+                        <li>Priority for gear upgrades</li>
+                        <li>Coordinate with material availability</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Event Participation Guide</h2>
+        
+        <div class="checklist">
+            <h3>📋 Daily Checklist</h3>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Collect all resource production</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Complete daily quests (all 5)</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Send gathering troops to map</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Buy VIP points (50 gems)</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Check merchant deals</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Request construction help</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Participate in alliance activities</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Claim inbox rewards</span>
+            </div>
+        </div>
+
+        <div class="checklist">
+            <h3>📅 Weekly Priorities</h3>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Complete weekly missions</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Participate in kingdom events</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Attack barbarians for loot</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Check leaderboard progress</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Plan resource spending for events</span>
+            </div>
+        </div>
+
+        <h2 class="section-title">Resource Protection Strategies</h2>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🏦</div>
+                <h3>Warehouse Management</h3>
+                <p>Keep your warehouse upgraded to protect resources from raids. Calculate needed capacity based on your upgrade costs!</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🛡️</div>
+                <h3>Shield Usage</h3>
+                <p>Activate shields when offline or when holding large resources for upgrades. 8-hour shields are most cost-effective.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔄</div>
+                <h3>Resource Spending</h3>
+                <p>Spend resources immediately on upgrades before logging off. Empty storages are safe from attackers!</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🤝</div>
+                <h3>Alliance Territory</h3>
+                <p>Stay within alliance territory for protection. Enemies cannot attack you in friendly territory easily.</p>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <h4>💡 Pro Tip: Event Preparation</h4>
+            <p>Always prepare for upcoming events! Save your speed-ups, resources, and troop training capacity. Start events with maximum reserves to climb leaderboards efficiently. Track event schedules and plan your resource accumulation accordingly!</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#" class="social-link">📘</a>
+                <a href="#" class="social-link">🐦</a>
+                <a href="#" class="social-link">📸</a>
+                <a href="#" class="social-link">🎮</a>
+            </div>
+            <p>&copy; 2024 Infinity Kingdom US Guide. Fan-made website. Not affiliated with YOOZOO Games.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleNav() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

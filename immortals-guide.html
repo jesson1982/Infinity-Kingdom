@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Immortals Guide - Infinity Kingdom US Strategy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ffd700;
+            --secondary-color: #1a1a2e;
+            --accent-color: #e94560;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --bg-dark: #0f0f1a;
+            --bg-card: #16213e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: rgba(26, 26, 46, 0.95);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .page-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231a1a2e" width="1200" height="600"/><circle cx="600" cy="300" r="200" fill="%23ffd700" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin: 2rem 0 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card li {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+        }
+
+        .card li:last-child {
+            border-bottom: none;
+        }
+
+        .card li::before {
+            content: '⚡ ';
+            color: var(--primary-color);
+        }
+
+        /* Tier List Table */
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .rarity-legendary { color: #ff6b6b; font-weight: bold; }
+        .rarity-epic { color: #a855f7; font-weight: bold; }
+        .rarity-rare { color: #3b82f6; font-weight: bold; }
+
+        .rating-sss { color: #ffd700; font-weight: bold; }
+        .rating-ss { color: #c0c0c0; font-weight: bold; }
+        .rating-s { color: #cd7f32; font-weight: bold; }
+
+        /* Team Composition */
+        .team-section {
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .team-composition {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .team-member {
+            background: var(--bg-card);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .team-member .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member .name {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+        }
+
+        .team-member .role {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Tips Box */
+        .tip-box {
+            background: rgba(233, 69, 96, 0.1);
+            border: 1px solid var(--accent-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .tip-box h4 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 26, 46, 0.95);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-top: 2px solid var(--primary-color);
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-link {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(26, 26, 46, 0.98);
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .page-hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-composition {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 0.6rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">🏰 IK Guide</a>
+            <button class="nav-toggle" onclick="toggleNav()">☰</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="combat-strategy.html">Combat</a></li>
+                    <li><a href="immortals-guide.html">Immortals</a></li>
+                    <li><a href="city-building.html">City</a></li>
+                    <li><a href="resource-management.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <h1>👑 Immortals Guide</h1>
+        <p>Master the art of building the perfect team with legendary Immortals</p>
+        <a href="index.html" class="back-button">← Back to Home</a>
+    </section>
+
+    <main>
+        <h2 class="section-title">Complete Tier List</h2>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Immortal</th>
+                        <th>Rarity</th>
+                        <th>Role</th>
+                        <th>Rating</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Isis</strong></td>
+                        <td class="rarity-legendary">Legendary</td>
+                        <td>Healer/Support</td>
+                        <td class="rating-sss">SSS</td>
+                        <td>All Content</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Apollo</strong></td>
+                        <td class="rarity-legendary">Legendary</td>
+                        <td>DPS</td>
+                        <td class="rating-sss">SSS</td>
+                        <td>PvP/PvE</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Medusa</strong></td>
+                        <td class="rarity-legendary">Legendary</td>
+                        <td>Control/DPS</td>
+                        <td class="rating-ss">SS</td>
+                        <td>PvP</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lancelot</strong></td>
+                        <td class="rarity-legendary">Legendary</td>
+                        <td>Tank</td>
+                        <td class="rating-ss">SS</td>
+                        <td>Frontline</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Arthur</strong></td>
+                        <td class="rarity-legendary">Legendary</td>
+                        <td>DPS/Support</td>
+                        <td class="rating-s">S+</td>
+                        <td>Balanced</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Asteria</strong></td>
+                        <td class="rarity-epic">Epic</td>
+                        <td>Support</td>
+                        <td class="rating-s">S</td>
+                        <td>Early Game</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Leonidas</strong></td>
+                        <td class="rarity-legendary">Legendary</td>
+                        <td>Tank</td>
+                        <td class="rating-ss">SS</td>
+                        <td>Defense</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sakamoto Ryoma</strong></td>
+                        <td class="rarity-legendary">Legendary</td>
+                        <td>DPS</td>
+                        <td class="rating-ss">SS</td>
+                        <td>Boss Battles</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-title">Best Team Compositions</h2>
+        
+        <div class="team-section">
+            <h3>⚔️ PvP Dominance Team</h3>
+            <div class="team-composition">
+                <div class="team-member">
+                    <div class="icon">🛡️</div>
+                    <div class="name">Lancelot</div>
+                    <div class="role">Main Tank</div>
+                </div>
+                <div class="team-member">
+                    <div class="icon">⚔️</div>
+                    <div class="name">Apollo</div>
+                    <div class="role">Main DPS</div>
+                </div>
+                <div class="team-member">
+                    <div class="icon">💫</div>
+                    <div class="name">Medusa</div>
+                    <div class="role">Control</div>
+                </div>
+                <div class="team-member">
+                    <div class="icon">💚</div>
+                    <div class="name">Isis</div>
+                    <div class="role">Healer</div>
+                </div>
+                <div class="team-member">
+                    <div class="icon">🎯</div>
+                    <div class="name">Arthur</div>
+                    <div class="role">Flex</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-section">
+            <h3>🏆 Boss Battle Team</h3>
+            <div class="team-composition">
+                <div class="team-member">
+                    <div class="icon">🛡️</div>
+                    <div class="name">Leonidas</div>
+                    <div class="role">Tank</div>
+                </div>
+                <div class="team-member">
+                    <div class="icon">⚔️</div>
+                    <div class="name">Sakamoto Ryoma</div>
+                    <div class="role">Main DPS</div>
+                </div>
+                <div class="team-member">
+                    <div class="icon">🔥</div>
+                    <div class="name">Apollo</div>
+                    <div class="role">Secondary DPS</div>
+                </div>
+                <div class="team-member">
+                    <div class="icon">💚</div>
+                    <div class="name">Isis</div>
+                    <div class="role">Healer</div>
+                </div>
+                <div class="team-member">
+                    <div class="icon">✨</div>
+                    <div class="name">Asteria</div>
+                    <div class="role">Buffer</div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Skill Upgrade Priority</h2>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <h3>Damage Dealers (Apollo, Ryoma)</h3>
+                <ul>
+                    <li>Priority 1: Active Skill</li>
+                    <li>Priority 2: Attack Boost</li>
+                    <li>Priority 3: Critical Rate</li>
+                    <li>Priority 4: Penetration</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🛡️</div>
+                <h3>Tanks (Lancelot, Leonidas)</h3>
+                <ul>
+                    <li>Priority 1: Defense Skills</li>
+                    <li>Priority 2: HP Boost</li>
+                    <li>Priority 3: Damage Reduction</li>
+                    <li>Priority 4: Counter Attack</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💚</div>
+                <h3>Healers (Isis)</h3>
+                <ul>
+                    <li>Priority 1: Healing Skills</li>
+                    <li>Priority 2: Support Buffs</li>
+                    <li>Priority 3: Energy Regeneration</li>
+                    <li>Priority 4: Survivability</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💫</div>
+                <h3>Controllers (Medusa)</h3>
+                <ul>
+                    <li>Priority 1: Control Duration</li>
+                    <li>Priority 2: Active Skill</li>
+                    <li>Priority 3: Accuracy</li>
+                    <li>Priority 4: Speed</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title">Acquisition Methods</h2>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🎁</div>
+                <h3>Summoning</h3>
+                <p>Use gems and summoning scrolls at the Altar. Save your gems for limited events with increased rates!</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🏅</div>
+                <h3>Events</h3>
+                <p>Participate in seasonal events and login campaigns to earn free legendary immortal fragments.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">⚔️</div>
+                <h3>Alliance Shop</h3>
+                <p>Exchange alliance coins for specific immortal fragments. Great for targeting specific heroes!</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💎</div>
+                <h3>VIP Rewards</h3>
+                <p>Reach higher VIP levels to unlock exclusive immortal shards and bonus summoning chances.</p>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <h4>💡 Pro Tip: Resonance System</h4>
+            <p>Activate resonance bonds between immortals for powerful team bonuses! Focus on collecting immortals from the same faction or with complementary abilities to maximize your team's potential.</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#" class="social-link">📘</a>
+                <a href="#" class="social-link">🐦</a>
+                <a href="#" class="social-link">📸</a>
+                <a href="#" class="social-link">🎮</a>
+            </div>
+            <p>&copy; 2024 Infinity Kingdom US Guide. Fan-made website. Not affiliated with YOOZOO Games.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleNav() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
